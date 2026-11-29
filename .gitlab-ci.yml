@@ -1,0 +1,39 @@
+# GitLab equivalent of .github/workflows/ci.yml (target platform of the team)
+stages: [build, test, package]
+
+variables:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+build:
+  stage: build
+  image: mcr.microsoft.com/dotnet/sdk:11.0
+  script:
+    - dotnet restore POC2026.slnx
+    - dotnet build POC2026.slnx -c Release --no-restore
+
+test:
+  stage: test
+  image: mcr.microsoft.com/dotnet/sdk:11.0
+  script:
+    - dotnet test POC2026.slnx -c Release --verbosity normal
+
+.docker-build:
+  stage: package
+  image: docker:27
+  services: [docker:27-dind]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+
+package-web:
+  extends: .docker-build
+  script:
+    - docker build -f etc/docker/Dockerfile.web -t "$CI_REGISTRY_IMAGE/web:$CI_COMMIT_SHORT_SHA" -t "$CI_REGISTRY_IMAGE/web:latest" .
+    - docker push --all-tags "$CI_REGISTRY_IMAGE/web"
+
+package-migrator:
+  extends: .docker-build
+  script:
+    - docker build -f etc/docker/Dockerfile.migrator -t "$CI_REGISTRY_IMAGE/migrator:$CI_COMMIT_SHORT_SHA" -t "$CI_REGISTRY_IMAGE/migrator:latest" .
+    - docker push --all-tags "$CI_REGISTRY_IMAGE/migrator"

@@ -1,0 +1,21 @@
+# Build context: repository root
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
+WORKDIR /src
+
+# Node is required for client-side libraries (abp install-libs)
+RUN apt-get update && apt-get install -y --no-install-recommends nodejs npm \
+    && rm -rf /var/lib/apt/lists/*
+RUN dotnet tool install -g Volo.Abp.Studio.Cli || dotnet tool install -g Volo.Abp.Cli
+ENV PATH="${PATH}:/root/.dotnet/tools"
+
+COPY . .
+RUN dotnet restore src/POC2026.Web/POC2026.Web.csproj
+RUN cd src/POC2026.Web && (abp install-libs || true)
+RUN dotnet publish src/POC2026.Web/POC2026.Web.csproj -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+ENV ASPNETCORE_URLS=http://+:8080
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "POC2026.Web.dll"]

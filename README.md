@@ -1,5 +1,25 @@
 # POC2026
 
+A proof-of-concept ABP Framework application that combines three goals: demonstrating ABP's core capabilities to the team, standardizing CI/CD pipelines for ABP-based apps, and standardizing the development environment with Docker.
+
+## Quick start with Docker
+
+```bash
+docker compose up --build
+```
+
+This starts SQL Server, runs `POC2026.DbMigrator`, then starts the web app at http://localhost:8080 (default admin user: `admin`, password: `1q2w3E*`).
+
+## CI/CD
+
+| File | Purpose |
+|------|---------|
+| `.github/workflows/ci.yml` | GitHub Actions: restore, build, test, build and push images to GHCR |
+| `.gitlab-ci.yml` | Equivalent GitLab pipeline: build, test, package images to the GitLab registry |
+| `etc/docker/Dockerfile.web` | Multi-stage image for `POC2026.Web` |
+| `etc/docker/Dockerfile.migrator` | Image for `POC2026.DbMigrator` |
+| `docker-compose.yml` | Local environment: SQL Server + migrator + web |
+
 ## About this solution
 
 This is a layered startup solution based on [Domain Driven Design (DDD)](https://abp.io/docs/latest/framework/architecture/domain-driven-design) practises. All the fundamental ABP modules are already installed. Check the [Application Startup Template](https://abp.io/docs/latest/solution-templates/layered-web-application) documentation for more info.

@@ -1,0 +1,48 @@
+name: poc2026
+
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${SQL_PASSWORD:-Passw0rd!2026}"
+    ports:
+      - "1434:1433"
+    volumes:
+      - sql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  migrator:
+    build:
+      context: .
+      dockerfile: etc/docker/Dockerfile.migrator
+    depends_on:
+      sql:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Default: "Server=sql;Database=POC2026;User Id=sa;Password=${SQL_PASSWORD:-Passw0rd!2026};TrustServerCertificate=true"
+      OpenIddict__Applications__POC2026_Swagger__RootUrl: "http://localhost:8080/"
+    restart: "no"
+
+  web:
+    build:
+      context: .
+      dockerfile: etc/docker/Dockerfile.web
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      App__SelfUrl: "http://localhost:8080"
+      AuthServer__Authority: "http://localhost:8080"
+      AuthServer__RequireHttpsMetadata: "false"
+      ConnectionStrings__Default: "Server=sql;Database=POC2026;User Id=sa;Password=${SQL_PASSWORD:-Passw0rd!2026};TrustServerCertificate=true"
+    ports:
+      - "8080:8080"
+
+volumes:
+  sql-data:
