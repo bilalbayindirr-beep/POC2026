@@ -8,7 +8,7 @@ A proof-of-concept ABP Framework application that combines three goals: demonstr
 docker compose up --build
 ```
 
-This starts SQL Server, runs `POC2026.DbMigrator`, then starts the web app at http://localhost:8080 (default admin user: `admin`, password: `1q2w3E*`).
+This starts SQL Server, runs `POC2026.DbMigrator`, then starts the web app at http://localhost:8080 (default admin user: `admin`, password: `Password1`).
 
 ## CI/CD
 
