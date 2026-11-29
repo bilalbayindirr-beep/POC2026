@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -298,10 +298,12 @@ public class POC2026WebModule : AbpModule
         app.UseAuthentication();
         app.UseAbpOpenIddictValidation();
 
+#pragma warning disable CS0162 // IsEnabled is a compile-time constant; code is reachable when multi-tenancy is enabled
         if (MultiTenancyConsts.IsEnabled)
         {
             app.UseMultiTenancy();
         }
+#pragma warning restore CS0162
 
         app.UseAbpExceptionHandling();
         app.UseDynamicClaims();
