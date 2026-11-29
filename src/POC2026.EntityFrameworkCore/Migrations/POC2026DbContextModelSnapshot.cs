@@ -17,7 +17,7 @@ partial class POC2026DbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129150659_Initial";
+    public override string LastMigrationId => "20261129150747_Upgraded_To_Abp_11_0_0_20261129150743";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {

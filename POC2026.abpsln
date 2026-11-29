@@ -5,7 +5,9 @@
   "versions": {
     "AbpFramework": "11.0.0",
     "AbpStudio": "4.0.0",
-    "TargetDotnetFramework": "net11.0"
+    "TargetDotnetFramework": "net11.0",
+    "AbpCommercial": "11.0.0",
+    "LeptonX": "6.0.0"
   },
   "modules": {
     "POC2026": {
