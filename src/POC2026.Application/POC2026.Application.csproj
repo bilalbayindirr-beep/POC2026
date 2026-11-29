@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\common.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>POC2026</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\POC2026.Domain\POC2026.Domain.csproj" />
+    <ProjectReference Include="..\POC2026.Application.Contracts\POC2026.Application.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.PermissionManagement.Application" Version="11.0.0" />
+    <PackageReference Include="Volo.Abp.FeatureManagement.Application" Version="11.0.0" />
+    <PackageReference Include="Volo.Abp.SettingManagement.Application" Version="11.0.0" />
+    <PackageReference Include="Volo.Abp.Account.Application" Version="11.0.0" />
+    <PackageReference Include="Volo.Abp.Identity.Application" Version="11.0.0" />
+  </ItemGroup>
+
+</Project>

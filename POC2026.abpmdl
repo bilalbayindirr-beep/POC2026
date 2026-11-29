@@ -1,0 +1,88 @@
+{
+  "template": "app",
+  "imports": {
+    "Volo.Abp.LeptonXLiteTheme": {
+      "version": "6.0.0",
+      "isInstalled": true,
+      "creationTime": "11/29/2026 15:06:40 +00:00"
+    },
+    "Volo.Abp.Account": {
+      "version": "11.0.0",
+      "isInstalled": true,
+      "creationTime": "11/29/2026 15:06:40 +00:00"
+    },
+    "Volo.Abp.OpenIddict": {
+      "version": "11.0.0",
+      "isInstalled": true,
+      "creationTime": "11/29/2026 15:06:40 +00:00"
+    },
+    "Volo.Abp.Identity": {
+      "version": "11.0.0",
+      "isInstalled": true,
+      "creationTime": "11/29/2026 15:06:40 +00:00"
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "11.0.0",
+      "isInstalled": true,
+      "creationTime": "11/29/2026 15:06:40 +00:00"
+    },
+    "Volo.Abp.PermissionManagement": {
+      "version": "11.0.0",
+      "isInstalled": true,
+      "creationTime": "11/29/2026 15:06:40 +00:00"
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "11.0.0",
+      "isInstalled": true,
+      "creationTime": "11/29/2026 15:06:40 +00:00"
+    },
+    "Volo.Abp.BlobStoring.Database": {
+      "version": "11.0.0",
+      "isInstalled": true,
+      "creationTime": "11/29/2026 15:06:40 +00:00"
+    }
+  },
+  "folders": {
+    "items": {
+      "src": {}
+    }
+  },
+  "packages": {
+    "POC2026.Application": {
+      "path": "src/POC2026.Application/POC2026.Application.abppkg",
+      "folder": "src"
+    },
+    "POC2026.Domain.Shared": {
+      "path": "src/POC2026.Domain.Shared/POC2026.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "POC2026.Application.Contracts": {
+      "path": "src/POC2026.Application.Contracts/POC2026.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "POC2026.HttpApi": {
+      "path": "src/POC2026.HttpApi/POC2026.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "POC2026.HttpApi.Client": {
+      "path": "src/POC2026.HttpApi.Client/POC2026.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "POC2026.Web": {
+      "path": "src/POC2026.Web/POC2026.Web.abppkg",
+      "folder": "src"
+    },
+    "POC2026.EntityFrameworkCore": {
+      "path": "src/POC2026.EntityFrameworkCore/POC2026.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "POC2026.DbMigrator": {
+      "path": "src/POC2026.DbMigrator/POC2026.DbMigrator.abppkg",
+      "folder": "src"
+    },
+    "POC2026.Domain": {
+      "path": "src/POC2026.Domain/POC2026.Domain.abppkg",
+      "folder": "src"
+    }
+  }
+}

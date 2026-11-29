@@ -1,0 +1,16 @@
+<Solution>
+    <Configurations>
+        <Platform Name="Any CPU" />
+    </Configurations>
+    <Folder Name="/src/">
+        <Project Path="src/POC2026.Domain/POC2026.Domain.csproj" />
+        <Project Path="src/POC2026.Application/POC2026.Application.csproj" />
+        <Project Path="src/POC2026.EntityFrameworkCore/POC2026.EntityFrameworkCore.csproj" />
+        <Project Path="src/POC2026.Web/POC2026.Web.csproj" />
+        <Project Path="src/POC2026.Domain.Shared/POC2026.Domain.Shared.csproj" />
+        <Project Path="src/POC2026.Application.Contracts/POC2026.Application.Contracts.csproj" />
+        <Project Path="src/POC2026.HttpApi/POC2026.HttpApi.csproj" />
+        <Project Path="src/POC2026.HttpApi.Client/POC2026.HttpApi.Client.csproj" />
+        <Project Path="src/POC2026.DbMigrator/POC2026.DbMigrator.csproj" />
+    </Folder>
+</Solution>
