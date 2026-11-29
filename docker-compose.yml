@@ -16,13 +16,27 @@ services:
       timeout: 5s
       retries: 12
 
+  # Creates the empty database up-front so nothing fails with
+  # "Failed to open the explicitly specified database" on first start.
+  sql-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      sql:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: "${SQL_PASSWORD:-Passw0rd!2026}"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - /opt/mssql-tools18/bin/sqlcmd -C -S sql -U sa -P "$$MSSQL_SA_PASSWORD" -Q "IF DB_ID('POC2026') IS NULL CREATE DATABASE [POC2026]"
+    restart: "no"
+
   migrator:
     build:
       context: .
       dockerfile: etc/docker/Dockerfile.migrator
     depends_on:
-      sql:
-        condition: service_healthy
+      sql-init:
+        condition: service_completed_successfully
     environment:
       ConnectionStrings__Default: "Server=sql;Database=POC2026;User Id=sa;Password=${SQL_PASSWORD:-Passw0rd!2026};TrustServerCertificate=true"
       OpenIddict__Applications__POC2026_Swagger__RootUrl: "http://localhost:8080/"
