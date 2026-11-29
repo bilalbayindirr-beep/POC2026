@@ -1,0 +1,45 @@
+{
+  "folders": {
+    "items": {
+      "src": {}
+    }
+  },
+  "packages": {
+    "BBAY.Domain": {
+      "path": "src/BBAY.Domain/BBAY.Domain.abppkg",
+      "folder": "src"
+    },
+    "BBAY.Application.Contracts": {
+      "path": "src/BBAY.Application.Contracts/BBAY.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "BBAY.Application": {
+      "path": "src/BBAY.Application/BBAY.Application.abppkg",
+      "folder": "src"
+    },
+    "BBAY.EntityFrameworkCore": {
+      "path": "src/BBAY.EntityFrameworkCore/BBAY.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "BBAY.HttpApi": {
+      "path": "src/BBAY.HttpApi/BBAY.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "BBAY.HttpApi.Client": {
+      "path": "src/BBAY.HttpApi.Client/BBAY.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "BBAY.Web": {
+      "path": "src/BBAY.Web/BBAY.Web.abppkg",
+      "folder": "src"
+    },
+    "BBAY.Domain.Shared": {
+      "path": "src/BBAY.Domain.Shared/BBAY.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "BBAY.Installer": {
+       "path": "src/BBAY.Installer/BBAY.Installer.abppkg",
+       "folder": "src"
+    }
+  }
+}

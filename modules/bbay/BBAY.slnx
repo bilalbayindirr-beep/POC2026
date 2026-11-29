@@ -1,0 +1,17 @@
+<Solution>
+    <Configurations>
+        <Platform Name="Any CPU" />
+    </Configurations>
+
+    <Folder Name="/src/">
+        <Project Path="src/BBAY.Domain.Shared/BBAY.Domain.Shared.csproj" />
+        <Project Path="src/BBAY.Domain/BBAY.Domain.csproj" />
+        <Project Path="src/BBAY.Application.Contracts/BBAY.Application.Contracts.csproj" />
+        <Project Path="src/BBAY.Application/BBAY.Application.csproj" />
+        <Project Path="src/BBAY.EntityFrameworkCore/BBAY.EntityFrameworkCore.csproj" />
+        <Project Path="src/BBAY.HttpApi/BBAY.HttpApi.csproj" />
+        <Project Path="src/BBAY.HttpApi.Client/BBAY.HttpApi.Client.csproj" />
+        <Project Path="src/BBAY.Web/BBAY.Web.csproj" />
+        <Project Path="src/BBAY.Installer/BBAY.Installer.csproj" />
+    </Folder>
+</Solution>
